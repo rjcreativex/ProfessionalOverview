@@ -27,3 +27,101 @@
     animation-timeline: view();
   }
 }
+
+/* A shared typography interaction keeps text feeling responsive without
+   requiring every content string to be wrapped in presentation-only markup. */
+@media (hover: hover) and (pointer: fine) {
+  :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, a, button, time, small, strong) {
+    transition:
+      color 220ms ease,
+      letter-spacing 280ms cubic-bezier(.2, .75, .25, 1),
+      text-shadow 280ms ease;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6):hover {
+    color: color-mix(in srgb, currentColor 76%, var(--color-accent));
+    letter-spacing: -0.018em;
+    text-shadow:
+      0 0 14px color-mix(in srgb, var(--color-accent) 24%, transparent),
+      0 5px 22px color-mix(in srgb, var(--color-accent) 13%, transparent);
+    animation: typography-glint 650ms cubic-bezier(.2, .75, .25, 1) both;
+  }
+
+  :where(li, dt, dd, label, time, small, strong):hover {
+    color: color-mix(in srgb, currentColor 86%, var(--color-accent));
+    letter-spacing: .008em;
+    text-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 16%, transparent);
+    animation: typography-soft-glint 520ms ease both;
+  }
+
+  :where(a, button):hover {
+    letter-spacing: .015em;
+    text-shadow:
+      0 0 10px color-mix(in srgb, var(--color-accent) 30%, transparent),
+      0 0 22px color-mix(in srgb, var(--color-accent) 16%, transparent);
+    animation: typography-glint 520ms ease both;
+  }
+}
+
+/* Paragraphs use their own animation so component-level color rules cannot
+   hide or intermittently override the hover feedback. */
+@media (hover: hover) and (pointer: fine) {
+  body p {
+    transform-origin: left center;
+    transition:
+      color 220ms ease,
+      letter-spacing 260ms cubic-bezier(.2, .75, .25, 1),
+      text-shadow 260ms ease;
+  }
+
+  body p:hover {
+    animation: paragraph-hover-glow 620ms cubic-bezier(.2, .75, .25, 1) both;
+  }
+}
+
+@keyframes paragraph-hover-glow {
+  0% {
+    filter: brightness(1);
+    letter-spacing: inherit;
+    text-shadow: 0 0 0 transparent;
+  }
+
+  45% {
+    filter: brightness(1.18);
+    letter-spacing: .012em;
+    text-shadow:
+      0 0 10px color-mix(in srgb, var(--color-accent) 24%, transparent),
+      0 0 24px color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+
+  100% {
+    filter: brightness(1.06);
+    letter-spacing: .007em;
+    text-shadow: 0 0 13px color-mix(in srgb, var(--color-accent) 16%, transparent);
+  }
+}
+
+@keyframes typography-glint {
+  0% { filter: brightness(1); }
+  42% { filter: brightness(1.22); }
+  100% { filter: brightness(1.06); }
+}
+
+@keyframes typography-soft-glint {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.12); }
+  100% { filter: brightness(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, a, button, time, small, strong):hover {
+    animation: none;
+    letter-spacing: inherit;
+  }
+
+  body p:hover {
+    animation: none;
+    letter-spacing: inherit;
+    text-shadow: none;
+  }
+}

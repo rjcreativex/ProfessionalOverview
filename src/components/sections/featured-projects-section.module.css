@@ -1,4 +1,4 @@
-.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); perspective: 1500px; }
 .featured { grid-column: span 7; grid-row: span 2; }
 .supporting { grid-column: span 5; }
 .grid[data-count="1"] .featured { grid-column: 1 / -1; grid-row: auto; }

@@ -1,7 +1,7 @@
 import type { About, Profile, ProfessionalOverview } from "@/types/portfolio";
 
 export const profile: Profile = {
-  name: "Ryan Joseph L. Alegre",
+  name: "Ryan Joseph Alegre",
   role: "Advanced App Engineering Specialist",
   headline: "Building scalable enterprise applications from architecture to delivery.",
   summary:
@@ -11,7 +11,7 @@ export const profile: Profile = {
   location: "Blk 27 Lot 53, Birmingham Village, Pulo, Cabuyao, Laguna, Philippines",
   image: {
     src: "/images/profile/ryan-joseph-alegre-square.png",
-    alt: "Portrait of Ryan Joseph L. Alegre",
+    alt: "Portrait of Ryan Joseph Alegre",
     width: 1418,
     height: 1418,
   },

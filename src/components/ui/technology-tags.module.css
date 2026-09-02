@@ -5,18 +5,21 @@
   margin: 0;
   gap: var(--space-2);
   list-style: none;
+  perspective: 700px;
   transform: translateZ(16px);
 }
 
 .list li { transition: transform 180ms ease; }
-.technologyTag { gap: .45rem; background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
-.brandIcon { width: 1rem; height: 1rem; flex: 0 0 auto; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .16)); }
+.technologyTag { gap: .45rem; background: color-mix(in srgb, var(--color-surface) 92%, transparent); box-shadow: 0 5px 10px rgb(0 0 0 / .12); transform: rotateX(3deg); transform-style: preserve-3d; transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+.brandIcon { width: 1rem; height: 1rem; flex: 0 0 auto; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .16)); transform: translateZ(8px); transition: transform 180ms ease; }
 
 @media (hover: hover) and (pointer: fine) {
-  .list li:hover { transform: translateY(-2px) translateZ(8px); }
+  .list li:hover { transform: translateY(-3px) translateZ(12px); }
+  .list li:hover .technologyTag { border-color: var(--color-accent-border); box-shadow: 0 10px 20px rgb(0 0 0 / .22), var(--glow-soft); transform: rotateX(-3deg) rotateY(2deg); }
+  .list li:hover .brandIcon { transform: translateZ(14px) scale(1.12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .list li { transition: none; }
-  .list li:hover { transform: none; }
+  .list li:hover, .list li:hover .technologyTag, .list li:hover .brandIcon { transform: none; }
 }

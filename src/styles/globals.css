@@ -23,8 +23,18 @@ body {
   color: var(--color-text-primary);
   font-family: var(--font-sans);
   font-size: var(--text-base);
+  font-weight: 300;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Keep the portfolio typographically light, with one deliberate hero statement. */
+body * {
+  font-weight: 300 !important;
+}
+
+body [data-primary-headline] {
+  font-weight: 700 !important;
 }
 
 main > section:nth-of-type(even) {

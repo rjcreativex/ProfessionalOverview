@@ -27,6 +27,18 @@ npm run check
 
 Copy `.env.example` to `.env.local` and replace its example URL when deploying.
 
+## Contact email delivery
+
+The contact composer can deliver directly through Resend. Create `.env.local`, verify a sending domain in Resend, and set:
+
+```env
+CONTACT_EMAIL=you@example.com
+RESEND_API_KEY=re_your_api_key
+CONTACT_FROM_EMAIL=portfolio@your-verified-domain.com
+```
+
+Restart the development server after changing environment variables. A custom `CONTACT_FORM_ENDPOINT` can be used instead of Resend when required.
+
 ## Source structure
 
 ```text

@@ -29,7 +29,7 @@
 .visualCaption { align-self: end; }
 .content, .narrative { display: grid; gap: var(--space-6); }
 .content { transform-style: preserve-3d; }
-.narrative p { margin: 0; color: var(--color-text-secondary); font-size: var(--text-lg); line-height: 1.7; }
+.narrative p { margin: 0; color: var(--color-text-secondary); font-size: var(--text-lg); line-height: 1.7; transform: translateZ(0); transition: color 240ms ease, filter 240ms ease, text-shadow 240ms ease; }
 .narrative p:first-child { color: var(--color-text-primary); font-size: clamp(1.35rem, 2.5vw, 2rem); font-weight: 600; line-height: 1.4; letter-spacing: -0.025em; }
 .values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; margin: var(--space-4) 0 0; gap: var(--space-4); list-style: none; }
 .values li { position: relative; display: grid; overflow: hidden; gap: var(--space-2); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); transform-style: preserve-3d; transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease; }
@@ -40,8 +40,12 @@
 
 @media (hover: hover) and (pointer: fine) {
   .abstractVisual:hover { box-shadow: var(--shadow-md), 0 38px 90px color-mix(in srgb, var(--color-accent) 20%, transparent); transform: translateY(-6px) rotateY(-2.5deg) rotateX(1.5deg); }
-  .values li:hover { border-color: var(--color-accent-border); box-shadow: var(--shadow-md); transform: translateY(-5px) rotateX(2deg) rotateY(-1.5deg); }
+  .narrative p:hover { color: color-mix(in srgb, var(--color-text-primary) 88%, var(--color-accent)); letter-spacing: inherit; text-shadow: 0 0 14px color-mix(in srgb, var(--color-accent) 18%, transparent); filter: brightness(1.08); animation: none; }
+  .values li:hover { border-color: var(--color-accent-border); box-shadow: var(--shadow-md), 0 18px 38px color-mix(in srgb, var(--color-accent) 9%, transparent); letter-spacing: inherit; transform: translateY(-5px) rotateX(2deg) rotateY(-1.5deg); animation: none; }
   .values li:nth-child(even):hover { transform: translateY(-5px) rotateX(2deg) rotateY(1.5deg); }
+  .values li:hover strong, .values li:hover span, .values strong:hover { letter-spacing: inherit; text-shadow: none; filter: none; animation: none; }
+  .values li:hover strong { color: var(--color-accent); transform: translateZ(24px); }
+  .values li:hover span { transform: translateZ(12px); }
 }
 
 @keyframes scene-float { 0%, 100% { transform: translateY(0) rotateY(-4deg); } 50% { transform: translateY(-10px) rotateY(5deg); } }
