@@ -1,0 +1,33 @@
+.content {
+  display: grid;
+  min-height: 65svh;
+  max-width: 48rem;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.code,
+.title,
+.description {
+  margin: 0;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+.code {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.title {
+  font-size: var(--text-section-title);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.description {
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+}

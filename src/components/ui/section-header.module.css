@@ -1,0 +1,39 @@
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, .6fr);
+  max-width: none;
+  gap: var(--space-3);
+  margin-bottom: clamp(var(--space-8), 5vw, var(--space-12));
+}
+
+.eyebrow,
+.title,
+.description {
+  margin: 0;
+}
+
+.eyebrow {
+  grid-column: 1 / -1;
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: var(--text-section-title);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.description {
+  align-self: end;
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+}
+
+@media (max-width: 47.9375rem) {
+  .header { grid-template-columns: 1fr; }
+  .description { max-width: 38rem; }
+}

@@ -1,0 +1,8 @@
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); }
+.featured { grid-column: span 7; grid-row: span 2; }
+.supporting { grid-column: span 5; }
+.grid[data-count="1"] .featured { grid-column: 1 / -1; grid-row: auto; }
+.featured > *, .supporting > * { height: 100%; }
+.actions { display: flex; justify-content: flex-start; margin-top: var(--space-8); }
+@media (max-width: 63.9375rem) { .featured { grid-column: 1 / -1; } .supporting { grid-column: span 6; } }
+@media (max-width: 47.9375rem) { .grid { grid-template-columns: 1fr; gap: var(--space-4); } .featured, .supporting { grid-column: auto; grid-row: auto; } }

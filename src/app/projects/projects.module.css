@@ -1,0 +1,13 @@
+.page { min-height: 70svh; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+
+@media (max-width: 47.9375rem) {
+  .grid { grid-template-columns: 1fr; }
+}

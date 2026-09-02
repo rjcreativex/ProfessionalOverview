@@ -1,0 +1,14 @@
+.resume { display: grid; max-width: 60rem; gap: var(--space-20); padding-block: var(--section-space); }
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-10); }
+.header > div { display: grid; max-width: 42rem; gap: var(--space-3); }
+.header h1, .header p, .resume h2, .resume h3, .resume article p, .resume ul { margin: 0; }
+.header h1 { font-size: var(--text-display); line-height: 1; letter-spacing: -0.045em; }
+.eyebrow { color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.role { color: var(--color-text-secondary); font-size: var(--text-lg); }
+.resume section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-10); }
+.resume h2 { font-size: 1.5rem; }
+.entries { display: grid; gap: var(--space-10); }
+.entries article { display: grid; gap: var(--space-3); }
+.entries article header { display: grid; gap: var(--space-1); }
+.entries article p, .entries li { color: var(--color-text-secondary); }
+@media (max-width: 47.9375rem) { .header { align-items: stretch; flex-direction: column; } .resume section { grid-template-columns: 1fr; gap: var(--space-5); } }

@@ -1,0 +1,14 @@
+.hero { padding-block: clamp(var(--space-16), 10vw, var(--space-28)); }
+.heroContent { display: grid; max-width: 64rem; gap: var(--space-5); }
+.category, .title, .outcome, .description { margin: 0; }
+.category { color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.title { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.045em; }
+.outcome { font-size: var(--text-lg); font-weight: 600; }
+.description { max-width: 48rem; color: var(--color-text-secondary); font-size: var(--text-lg); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.body { display: grid; max-width: 64rem; gap: var(--space-16); padding-bottom: var(--section-space); }
+.image { width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.section { display: grid; max-width: 48rem; gap: var(--space-4); }
+.section h2, .section p, .section ul { margin: 0; }
+.section h2 { font-size: var(--text-section-title); line-height: 1.1; letter-spacing: -0.035em; }
+.section p, .section li { color: var(--color-text-secondary); font-size: var(--text-lg); }

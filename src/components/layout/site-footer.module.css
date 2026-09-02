@@ -1,0 +1,41 @@
+.footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+}
+
+.note { flex: 1 1 18rem; }
+
+.brand,
+.note,
+.copyright {
+  margin: 0;
+}
+
+.email { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-text-secondary); font-size: var(--text-sm); font-weight: 600; }
+.email:hover { color: var(--color-accent); }
+
+.brand {
+  font-weight: 700;
+}
+
+.note,
+.copyright {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 47.9375rem) {
+  .content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}

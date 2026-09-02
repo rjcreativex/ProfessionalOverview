@@ -1,0 +1,6 @@
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); }
+.primary { grid-column: span 6; }
+.secondary { grid-column: span 3; }
+.primary > *, .secondary > * { height: 100%; }
+@media (max-width: 63.9375rem) { .primary { grid-column: 1 / -1; } .secondary { grid-column: span 6; } }
+@media (max-width: 39.9375rem) { .grid { grid-template-columns: 1fr; gap: var(--space-4); } .primary, .secondary { grid-column: auto; } }

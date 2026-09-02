@@ -1,0 +1,75 @@
+.header {
+  position: sticky;
+  z-index: var(--z-sticky);
+  top: 0;
+  border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--color-bg) 45%, transparent);
+  transition: background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.header[data-scrolled="true"] {
+  border-color: color-mix(in srgb, var(--color-accent) 38%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  box-shadow: var(--shadow-sm), 0 8px 28px rgb(124 58 237 / 0.1);
+  backdrop-filter: blur(16px);
+}
+
+.desktopActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.resumeCta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm), var(--glow-soft);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+}
+
+.resumeCta:hover { border-color: var(--color-accent); color: var(--color-accent); box-shadow: var(--glow-strong); }
+
+.navigation {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.brand {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: color var(--transition-fast), text-shadow var(--transition-fast);
+}
+
+.brand:hover { color: var(--color-accent); text-shadow: 0 0 14px rgb(167 139 250 / 0.5); }
+
+.monogram {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-strong);
+  color: var(--color-on-accent);
+  font-size: var(--text-sm);
+  box-shadow: var(--glow-medium);
+  place-items: center;
+}
+
+@media (max-width: 52rem) {
+  .desktopActions { display: none; }
+}

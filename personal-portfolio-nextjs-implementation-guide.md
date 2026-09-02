@@ -1186,7 +1186,7 @@ Generate metadata from project data.
 
 ## 21.1 Component
 
-```text
+```text 
 <EducationSection />
 ```
 

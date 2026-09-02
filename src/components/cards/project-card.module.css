@@ -1,0 +1,72 @@
+.card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.card[data-layout="featured"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(20rem, 0.75fr);
+}
+
+.card[data-layout="featured"] .visualLink { aspect-ratio: auto; min-height: 32rem; }
+.card[data-layout="featured"] .content { align-content: center; }
+.card[data-layout="featured"] .title { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+
+.visualLink {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--color-surface-muted);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { border-color: var(--color-accent-border); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .card:hover .image { transform: scale(1.03); }
+}
+
+.content {
+  display: grid;
+  gap: var(--space-4);
+  padding: clamp(var(--space-5), 3vw, var(--space-8));
+}
+
+.category,
+.title,
+.outcome,
+.description { margin: 0; }
+
+.category {
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title { font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.2; letter-spacing: -0.025em; }
+.title a { text-decoration: none; }
+.title a:hover { color: var(--color-accent); }
+.outcome { font-weight: 600; }
+.description { color: var(--color-text-secondary); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+@media (max-width: 63.9375rem) {
+  .card[data-layout="featured"] { grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr); }
+  .card[data-layout="featured"] .visualLink { min-height: 26rem; }
+}
+
+@media (max-width: 47.9375rem) {
+  .card[data-layout="featured"] { grid-template-columns: 1fr; }
+  .card[data-layout="featured"] .visualLink { min-height: 0; aspect-ratio: 16 / 10; }
+}

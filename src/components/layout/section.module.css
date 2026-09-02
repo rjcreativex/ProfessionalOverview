@@ -1,0 +1,12 @@
+.section {
+  padding-block: var(--section-space);
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 63.9375rem) {
+  .section { padding-block: clamp(5.5rem, 10vw, 7rem); }
+}
+
+@media (max-width: 39.9375rem) {
+  .section { padding-block: clamp(4rem, 14vw, 5.5rem); }
+}

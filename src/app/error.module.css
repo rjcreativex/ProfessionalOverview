@@ -1,0 +1,7 @@
+.error { display: grid; width: min(100% - (2 * var(--container-padding)), 48rem); min-height: 65svh; align-content: center; justify-items: start; margin-inline: auto; gap: var(--space-5); }
+.error p, .error h1 { margin: 0; }
+.error h1 { font-size: var(--text-section-title); line-height: 1.1; letter-spacing: -0.04em; }
+.error > p:not(.label) { color: var(--color-text-secondary); font-size: var(--text-lg); }
+.label { color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; text-transform: uppercase; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+@media (max-width: 39.9375rem) { .actions { width: 100%; align-items: stretch; flex-direction: column; } }
