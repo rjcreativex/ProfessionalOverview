@@ -2,30 +2,48 @@ import type { SkillCategory } from "@/types/portfolio";
 
 export const skillCategories: readonly SkillCategory[] = [
   {
-    id: "frontend-foundation",
-    title: "Frontend Foundation",
+    id: "backend-enterprise",
+    title: "Backend & Enterprise",
     skills: [
-      { name: "Next.js", level: "primary" },
-      { name: "React", level: "primary" },
-      { name: "TypeScript", level: "primary" },
+      { name: "Java", level: "primary" },
+      { name: "Spring Framework / Spring Boot", level: "primary" },
+      { name: "Microservices", level: "primary" },
+      { name: "C# / .NET", level: "advanced" },
+      { name: "PHP / Laravel", level: "advanced" },
+      { name: "RabbitMQ", level: "working" },
     ],
   },
   {
-    id: "design-system",
-    title: "Design System",
+    id: "frontend-web",
+    title: "Frontend & Web",
     skills: [
-      { name: "CSS Modules", level: "primary" },
-      { name: "Design Tokens", level: "primary" },
-      { name: "Responsive CSS Grid", level: "advanced" },
+      { name: "React.js", level: "primary" },
+      { name: "Node.js", level: "advanced" },
+      { name: "WordPress", level: "advanced" },
+      { name: "JavaScript / AJAX / jQuery", level: "advanced" },
+      { name: "HTML / CSS", level: "primary" },
     ],
   },
   {
-    id: "quality",
-    title: "Quality & Delivery",
+    id: "cloud-delivery",
+    title: "Cloud & Delivery",
     skills: [
-      { name: "WCAG 2.2", level: "advanced" },
-      { name: "Core Web Vitals", level: "advanced" },
-      { name: "Semantic HTML", level: "primary" },
+      { name: "Docker", level: "primary" },
+      { name: "Kubernetes", level: "primary" },
+      { name: "GitLab", level: "advanced" },
+      { name: "Jenkins", level: "advanced" },
+      { name: "Agile Delivery", level: "advanced" },
+    ],
+  },
+  {
+    id: "data-architecture",
+    title: "Data & Architecture",
+    skills: [
+      { name: "Software Architecture", level: "primary" },
+      { name: "Clean Architecture", level: "primary" },
+      { name: "System Integration", level: "advanced" },
+      { name: "PostgreSQL", level: "advanced" },
+      { name: "MySQL", level: "advanced" },
     ],
   },
 ];

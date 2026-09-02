@@ -5,4 +5,18 @@
   margin: 0;
   gap: var(--space-2);
   list-style: none;
+  transform: translateZ(16px);
+}
+
+.list li { transition: transform 180ms ease; }
+.technologyTag { gap: .45rem; background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
+.brandIcon { width: 1rem; height: 1rem; flex: 0 0 auto; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .16)); }
+
+@media (hover: hover) and (pointer: fine) {
+  .list li:hover { transform: translateY(-2px) translateZ(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list li { transition: none; }
+  .list li:hover { transform: none; }
 }

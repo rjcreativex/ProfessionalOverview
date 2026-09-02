@@ -12,7 +12,15 @@ export function AboutVisual({ visual }: { visual?: About["visual"] }) {
   return (
     <div className={styles.abstractVisual} aria-hidden="true">
       <span className={styles.visualIndex}>01 / Perspective</span>
-      <span className={styles.visualMark}>A</span>
+      <div className={styles.monogramScene}>
+        <span className={styles.sceneHalo} />
+        <span className={`${styles.sceneRing} ${styles.sceneRingOne}`} />
+        <span className={`${styles.sceneRing} ${styles.sceneRingTwo}`} />
+        <span className={styles.visualMark}>A</span>
+        <span className={`${styles.sceneNode} ${styles.nodeOne}`} />
+        <span className={`${styles.sceneNode} ${styles.nodeTwo}`} />
+        <span className={`${styles.sceneNode} ${styles.nodeThree}`} />
+      </div>
       <span className={styles.visualCaption}>Ideas · Systems · People</span>
     </div>
   );

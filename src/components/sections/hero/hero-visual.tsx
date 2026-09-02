@@ -8,11 +8,11 @@ export function HeroVisual({ name, role }: { name?: string; role?: string }) {
     <aside className={styles.visual} aria-label="Professional profile summary">
       <div className={styles.visualGlow} aria-hidden="true" />
       <div className={styles.visualGrid} aria-hidden="true" />
-      <HeroGraphic />
       <div className={styles.visualTop}>
         <div className={styles.monogram} aria-hidden="true">{monogram}</div>
         <span className={styles.visualNumber}>Portfolio / 2026</span>
       </div>
+      <HeroGraphic />
       <div className={styles.visualContent}>
         <p>{name ?? "Professional identity"}</p>
         <strong>{role ?? "Role and specialization"}</strong>

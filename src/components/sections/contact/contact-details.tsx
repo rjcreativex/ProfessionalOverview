@@ -4,12 +4,14 @@ import type { SocialLink } from "@/types/portfolio";
 
 import styles from "../contact-section.module.css";
 
-export function ContactDetails({ email, links, availability }: { email?: string; links: readonly SocialLink[]; availability?: string }) {
-  const hasPublishedDetails = Boolean(email || links.length > 0 || availability);
+export function ContactDetails({ email, phone, location, links, availability }: { email?: string; phone?: string; location?: string; links: readonly SocialLink[]; availability?: string }) {
+  const hasPublishedDetails = Boolean(email || phone || location || links.length > 0 || availability);
 
   return (
     <div className={styles.details} aria-label="Contact details">
       {email ? <DetailCard icon={<EmailIcon />} label="Email" value={email} href={`mailto:${email}`} /> : null}
+      {phone ? <DetailCard icon={<PhoneIcon />} label="Phone" value={phone} href={`tel:${phone.replace(/\s/g, "")}`} /> : null}
+      {location ? <DetailCard icon={<LocationIcon />} label="Location" value={location} /> : null}
       {links.map((link) => <DetailCard icon={<NetworkIcon />} label={link.label} value={`Visit ${link.label}`} href={link.href} external={link.external} key={link.href} />)}
       {availability ? <DetailCard icon={<StatusIcon />} label="Availability" value={availability} /> : null}
       {!hasPublishedDetails ? (
@@ -38,6 +40,14 @@ function EmailIcon() {
 
 function NetworkIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" /><path d="M3.9 12h16.2M12 3.75c2 2.2 3 4.95 3 8.25s-1 6.05-3 8.25M12 3.75C10 5.95 9 8.7 9 12s1 6.05 3 8.25" /></svg>;
+}
+
+function PhoneIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.25 3.75h2.5l1.25 4-2 1.5a14 14 0 0 0 5.75 5.75l1.5-2 4 1.25v2.5a3.5 3.5 0 0 1-3.5 3.5c-7.18 0-13-5.82-13-13a3.5 3.5 0 0 1 3.5-3.5Z" /></svg>;
+}
+
+function LocationIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 10.25-7 10.25S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.25" /></svg>;
 }
 
 function StatusIcon() {

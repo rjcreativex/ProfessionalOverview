@@ -1,5 +1,6 @@
 import { BentoCard } from "@/components/cards/bento-card";
 import { TechnologyTags } from "@/components/ui/technology-tags";
+import { OverviewIcon } from "@/components/ui/overview-icon";
 import { formatPortfolioDate } from "@/lib/dates";
 import type { Experience } from "@/types/portfolio";
 
@@ -9,7 +10,8 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
   return (
     <BentoCard as="article" className={styles.card} aria-labelledby={`${experience.id}-role`}>
       <header className={styles.header}>
-        <div>
+        <span className={styles.roleIcon} aria-hidden="true"><OverviewIcon name="briefcase" /></span>
+        <div className={styles.headingGroup}>
           <h3 id={`${experience.id}-role`}>{experience.role}</h3>
           <p className={styles.company}>{experience.company}</p>
         </div>

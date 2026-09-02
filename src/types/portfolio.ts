@@ -18,7 +18,15 @@ export type Profile = {
   role: string;
   headline: string;
   summary: string;
+  email?: string;
+  phone?: string;
   location?: string;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
   availability?: string;
   resumePath?: string;
 };

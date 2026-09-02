@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import type { NavigationItem } from "@/types/portfolio";
+import { navigationPath } from "@/lib/navigation";
 
 import styles from "./navigation.module.css";
 
@@ -34,7 +35,7 @@ export function ActiveSectionNavigation({ items }: { items: readonly NavigationI
     <ul className={styles.desktopList}>
       {items.map((item) => (
         <li key={item.href}>
-          <a className={styles.navLink} href={item.href} aria-current={activeHref === item.href ? "location" : undefined}>
+          <a className={styles.navLink} href={navigationPath(item.href)} aria-current={activeHref === item.href ? "location" : undefined}>
             {item.label}
           </a>
         </li>

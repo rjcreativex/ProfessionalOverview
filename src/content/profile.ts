@@ -1,36 +1,48 @@
 import type { About, Profile, ProfessionalOverview } from "@/types/portfolio";
 
-// Public identity is intentionally null until verified profile data is supplied.
-export const profile: Profile | null = null;
+export const profile: Profile = {
+  name: "Ryan Joseph L. Alegre",
+  role: "Advanced App Engineering Specialist",
+  headline: "Building scalable enterprise applications from architecture to delivery.",
+  summary:
+    "Full-stack software engineer experienced in enterprise application development, system integration, application modernization, and cloud-native delivery. I turn business requirements into maintainable solutions that improve performance, efficiency, and user experience.",
+  email: "ryanjosephlarios@gmail.com",
+  phone: "+63 908 674 5789",
+  location: "Blk 27 Lot 53, Birmingham Village, Pulo, Cabuyao, Laguna, Philippines",
+  image: {
+    src: "/images/profile/ryan-joseph-alegre-square.png",
+    alt: "Portrait of Ryan Joseph L. Alegre",
+    width: 1418,
+    height: 1418,
+  },
+};
 
-// Truthful implementation-preview content keeps the approved layouts visible
-// until verified personal career content replaces it.
 export const professionalOverview: ProfessionalOverview = {
   summary:
-    "This content-ready portfolio system is built to present a professional identity, career evidence, and selected work with clarity. Its architecture separates verified content from presentation so future updates remain straightforward.",
+    "Advanced App Engineering Specialist with experience designing, developing, and optimizing scalable enterprise applications and digital solutions. My background spans full-stack development, system integration, cloud technologies, application modernization, and agile delivery.",
   currentFocus:
-    "Preparing the portfolio for verified career content while preserving accessibility, responsive behavior, and fast static delivery.",
+    "Delivering dependable enterprise solutions with Spring Boot microservices, container platforms, and modern web technologies while supporting team growth through knowledge sharing.",
   strengths: [
-    "Server-rendered architecture",
-    "Accessible interaction design",
-    "Responsive content systems",
-    "Maintainable TypeScript models",
+    "Enterprise application architecture",
+    "Full-stack product delivery",
+    "Cloud-native microservices",
+    "Cross-functional collaboration",
   ],
   metrics: [
-    { label: "Accessibility target", value: "AA" },
-    { label: "Desktop grid", value: "12" },
+    { label: "Professional roles", value: "4" },
+    { label: "Career started", value: "2021" },
   ],
 };
 
 export const about: About = {
   narrative: [
-    "This visible preview demonstrates how the About section will balance a personal story with professional context.",
-    "The final narrative can describe background, motivation, work philosophy, and collaboration style without repeating the career positioning in the Professional Overview.",
+    "I am a software engineer from Cabuyao, Laguna, with a Bachelor of Science in Information Technology focused on web development. Since 2021, I have progressed through organizational web design, full-stack development, mid-level software engineering, and advanced application engineering roles.",
+    "I contribute throughout the project lifecycle—from planning and system design through implementation and client delivery. My approach combines clean architecture, practical engineering standards, close collaboration with product owners and cross-functional teams, and knowledge sharing with junior engineers.",
   ],
   values: [
-    { title: "Clarity", description: "Make important professional information easy to scan." },
-    { title: "Craft", description: "Balance visual polish with accessibility and performance." },
-    { title: "Collaboration", description: "Present the working approach in concrete, human terms." },
-    { title: "Growth", description: "Keep the content model ready for an evolving career." },
+    { title: "Quality", description: "Build maintainable solutions using clean architecture and sound coding practices." },
+    { title: "Collaboration", description: "Keep technical decisions aligned with product owners, clients, and delivery teams." },
+    { title: "Ownership", description: "Contribute across the full lifecycle, from planning to dependable production delivery." },
+    { title: "Growth", description: "Share knowledge, support junior engineers, and continuously improve how teams deliver." },
   ],
 };

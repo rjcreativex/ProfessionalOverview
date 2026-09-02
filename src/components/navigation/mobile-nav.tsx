@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import type { NavigationItem } from "@/types/portfolio";
+import { navigationPath } from "@/lib/navigation";
 
 import styles from "./navigation.module.css";
 
@@ -56,7 +57,7 @@ export function MobileNav({ items, resumeHref }: { items: readonly NavigationIte
                 <a
                   ref={index === 0 ? firstLinkRef : undefined}
                   className={styles.mobileLink}
-                  href={item.href}
+                  href={navigationPath(item.href)}
                   onClick={closeMenu}
                 >
                   {item.label}

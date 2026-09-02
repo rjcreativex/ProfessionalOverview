@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Container } from "./container";
+import { NavigationLogo } from "./navigation-logo";
 import { ActiveSectionNavigation } from "@/components/navigation/active-section-nav";
 import { HeaderScrollState } from "@/components/navigation/header-scroll-state";
 import { MobileNav } from "@/components/navigation/mobile-nav";
@@ -32,7 +33,7 @@ export function SiteHeader() {
       <Container>
         <nav className={styles.navigation} aria-label="Primary navigation">
           <Link className={styles.brand} href={ROUTES.home} aria-label="Portfolio home">
-            <span className={styles.monogram} aria-hidden="true">P</span>
+            <NavigationLogo />
             <span>{profile?.name ?? "Portfolio"}</span>
           </Link>
           <div className={styles.desktopActions}>

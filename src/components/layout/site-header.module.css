@@ -58,16 +58,15 @@
 
 .brand:hover { color: var(--color-accent); text-shadow: 0 0 14px rgb(167 139 250 / 0.5); }
 
-.monogram {
-  display: grid;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  background: var(--color-accent-strong);
-  color: var(--color-on-accent);
-  font-size: var(--text-sm);
-  box-shadow: var(--glow-medium);
-  place-items: center;
+.logo { display: block; width: 40px; height: 40px; flex: 0 0 auto; filter: drop-shadow(0 8px 16px rgb(124 58 237 / .28)); transition: filter var(--transition-base), transform var(--transition-base); }
+.logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.logoSurface { fill: #160d24; stroke: url(#navigation-logo-gradient); stroke-width: 1.5; }
+.logoR, .logoA { fill: none; stroke: url(#navigation-logo-gradient); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.4; }
+.logoDot { fill: var(--color-accent-hover); filter: drop-shadow(0 0 4px var(--color-accent)); }
+.brand:hover .logo { filter: drop-shadow(0 8px 18px rgb(167 139 250 / .5)); transform: translateY(-1px) rotate(-2deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .logo { transform: none; }
 }
 
 @media (max-width: 52rem) {
